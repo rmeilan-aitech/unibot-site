@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#06152c">
+<meta name="apple-mobile-web-app-title" content="Apuntados">
+<title>Apuntados · Unibot</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icono-180.png">
+<style>
+  @font-face { font-family: Jakarta; src: url('letra.woff2') format('woff2'); font-weight: 200 800; font-display: swap; }
+  :root { color-scheme: light; --noche: #06152c; --marino: #0b3a75; --azul: #1d64d8; --niebla: #f3f6fb; --tinta: #0e1726; --gris: #5f6a80; --raya: #e6eaf1; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: Jakarta, system-ui, sans-serif; background: var(--niebla); color: var(--tinta); min-height: 100vh; padding-bottom: 40px; }
+  header { background: linear-gradient(165deg, var(--azul), var(--marino) 45%, var(--noche)); color: #fff; padding: max(28px, env(safe-area-inset-top)) 16px 64px; }
+  main { margin-top: -40px; padding: 0 16px; }
+  .caja { max-width: 520px; margin: 0 auto; }
+  .arriba { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-weight: 700; font-size: 15px; }
+  button { font: inherit; cursor: pointer; border: 0; }
+  button:focus-visible, input:focus-visible, .col:focus-visible { outline: 3px solid #6ea8ff; outline-offset: 2px; }
+  .otra { background: rgba(255,255,255,.16); color: #fff; border-radius: 99px; padding: 9px 16px; font-size: 13px; font-weight: 600; }
+  .total { font-size: 96px; line-height: 1; font-weight: 800; letter-spacing: -4px; margin-top: 28px; }
+  .que { font-size: 18px; font-weight: 600; opacity: .85; margin-top: 2px; }
+  .tarjeta { background: #fff; border-radius: 22px; padding: 20px; margin-bottom: 12px; box-shadow: 0 6px 18px rgba(6,21,44,.07); }
+  .dos { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .dos b { display: block; font-size: 34px; font-weight: 800; letter-spacing: -1px; }
+  .dos span, .pie { color: var(--gris); font-size: 13px; font-weight: 600; }
+  h2 { font-size: 17px; font-weight: 700; margin-bottom: 14px; }
+  .dias { display: flex; align-items: flex-end; gap: 2px; height: 132px; border-bottom: 1px solid var(--raya); }
+  .col { flex: 1; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; background: none; padding: 0; }
+  .col i { display: block; width: 100%; max-width: 24px; background: var(--azul); border-radius: 4px 4px 0 0; }
+  .col[aria-pressed="true"] { background: var(--niebla); }
+  .ejes { display: flex; justify-content: space-between; color: var(--gris); font-size: 12px; margin-top: 6px; }
+  .leido { font-size: 13px; font-weight: 600; margin-bottom: 8px; min-height: 18px; }
+  .fila { margin-bottom: 12px; }
+  .fila:last-child { margin-bottom: 0; }
+  .fila div { display: flex; justify-content: space-between; gap: 12px; font-size: 14px; font-weight: 600; margin-bottom: 5px; }
+  .fila div span:first-child { overflow-wrap: anywhere; }
+  .fila i { display: block; height: 8px; background: var(--azul); border-radius: 0 4px 4px 0; }
+  .pie { text-align: center; padding-top: 8px; }
+  .aviso { text-align: center; }
+  .aviso p { color: var(--gris); margin: 6px 0 14px; font-size: 14px; line-height: 1.45; }
+  input { font: inherit; width: 100%; border: 1.5px solid var(--raya); border-radius: 14px; padding: 13px 14px; margin-bottom: 10px; }
+  .principal { width: 100%; background: var(--marino); color: #fff; border-radius: 99px; padding: 14px; font-weight: 700; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<header>
+  <div class="caja">
+    <div class="arriba"><span>Unibot · lista de espera</span><button class="otra" id="recargar" type="button" hidden>Actualizar</button></div>
+    <div class="total" id="total">—</div>
+    <p class="que" id="que">personas apuntadas</p>
+  </div>
+</header>
+<main>
+  <div class="caja">
+    <form class="tarjeta aviso" id="entrar" hidden>
+      <h2>Tu clave del panel</h2>
+      <p id="motivo">Abre el enlace privado que te guardaste, o pega aquí la clave.</p>
+      <input id="clave" type="password" autocomplete="off" aria-label="Clave del panel" required>
+      <button class="principal" type="submit">Ver</button>
+    </form>
+    <div class="tarjeta aviso" id="mensaje" role="status" hidden><h2 id="mensaje-titulo"></h2><p id="mensaje-texto"></p></div>
+    <div id="datos" hidden>
+      <div class="dos">
+        <div class="tarjeta"><b id="hoy">0</b><span>hoy</span></div>
+        <div class="tarjeta"><b id="semana">0</b><span>en los últimos 7 días</span></div>
+      </div>
+      <section class="tarjeta">
+        <h2>Últimos 14 días</h2>
+        <p class="leido" id="leido" aria-live="polite"></p>
+        <div class="dias" id="dias"></div>
+        <div class="ejes"><span id="desde"></span><span>hoy</span></div>
+      </section>
+      <section class="tarjeta"><h2>De qué universidad</h2><div id="universidades"></div></section>
+      <section class="tarjeta"><h2>Qué aula virtual usan</h2><div id="aulas"></div></section>
+      <p class="pie" id="hora"></p>
+    </div>
+  </div>
+</main>
+<script>
+(function () {
+  'use strict';
+  var URL_BASE = 'https://kizvxcajkmensbxdhxwn.supabase.co';
+  // Clave pública (la misma de la web): sola no deja leer nada. El panel exige además la clave privada.
+  var PUBLICA = 'sb_publishable_KSSMmxlR6o55KIKSQN2pJg_iDyvpUX9';
+  var GUARDADA = 'unibot.panel';
+  var $ = function (id) { return document.getElementById(id); };
+
+  function leerClave() {
+    var delEnlace = decodeURIComponent(location.hash.replace(/^#/, ''));
+    try {
+      if (delEnlace) localStorage.setItem(GUARDADA, delEnlace);
+      return delEnlace || localStorage.getItem(GUARDADA) || '';
+    } catch (e) { return delEnlace; }
+  }
+  var clave = leerClave();
+
+  function mostrar(que) {
+    ['entrar', 'mensaje', 'datos'].forEach(function (id) { $(id).hidden = id !== que; });
+    $('recargar').hidden = que === 'entrar';
+  }
+  function decir(titulo, texto) {
+    $('mensaje-titulo').textContent = titulo;
+    $('mensaje-texto').textContent = texto;
+    mostrar('mensaje');
+  }
+  function pedirClave(motivo) {
+    if (motivo) $('motivo').textContent = motivo;
+    $('total').textContent = '—';
+    mostrar('entrar');
+  }
+
+  function nodo(tipo, clase, texto) {
+    var n = document.createElement(tipo);
+    if (clase) n.className = clase;
+    if (texto !== undefined) n.textContent = texto;
+    return n;
+  }
+  var fechaCorta = function (iso) {
+    return new Date(iso + 'T12:00:00').toLocaleDateString('es-ES', { day: 'numeric', month: 'short' });
+  };
+  var personas = function (n) { return n + (n === 1 ? ' persona' : ' personas'); };
+
+  function barrasDeDias(dias) {
+    var caja = $('dias');
+    var tope = Math.max.apply(null, dias.map(function (d) { return d.n; }).concat(1));
+    caja.textContent = '';
+    var elegir = function (boton, d) {
+      Array.prototype.forEach.call(caja.children, function (c) { c.setAttribute('aria-pressed', String(c === boton)); });
+      $('leido').textContent = fechaCorta(d.dia) + ': ' + personas(d.n);
+    };
+    dias.forEach(function (d, i) {
+      var boton = nodo('button', 'col');
+      boton.type = 'button';
+      boton.setAttribute('aria-label', fechaCorta(d.dia) + ': ' + personas(d.n));
+      var barra = nodo('i');
+      barra.style.height = d.n ? Math.max(4, Math.round((d.n / tope) * 100)) + '%' : '0';
+      boton.appendChild(barra);
+      boton.onclick = boton.onmouseenter = boton.onfocus = function () { elegir(boton, d); };
+      caja.appendChild(boton);
+      if (i === dias.length - 1) elegir(boton, d);
+    });
+    $('desde').textContent = fechaCorta(dias[0].dia);
+  }
+
+  function lista(id, filas) {
+    var caja = $(id);
+    caja.textContent = '';
+    if (!filas.length) { caja.appendChild(nodo('p', 'pie', 'Todavía nadie')); return; }
+    var tope = filas[0].n;
+    filas.forEach(function (f) {
+      var fila = nodo('div', 'fila');
+      var texto = nodo('div');
+      texto.appendChild(nodo('span', '', f.nombre));
+      texto.appendChild(nodo('span', '', String(f.n)));
+      var barra = nodo('i');
+      barra.style.width = Math.round((f.n / tope) * 100) + '%';
+      fila.appendChild(texto);
+      fila.appendChild(barra);
+      caja.appendChild(fila);
+    });
+  }
+
+  function pintar(r) {
+    $('total').textContent = r.total;
+    $('que').textContent = r.total === 1 ? 'persona apuntada' : 'personas apuntadas';
+    $('hoy').textContent = r.hoy;
+    $('semana').textContent = r.semana;
+    barrasDeDias(r.dias);
+    lista('universidades', r.universidades);
+    lista('aulas', r.aulas);
+    $('hora').textContent = 'Actualizado a las ' + new Date().toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' });
+    mostrar('datos');
+  }
+
+  var cargando = false;
+  function cargar() {
+    if (!clave) { pedirClave(); return; }
+    if (cargando) return;
+    cargando = true;
+    $('recargar').textContent = 'Mirando…';
+    fetch(URL_BASE + '/rest/v1/rpc/resumen_lista_espera', {
+      method: 'POST',
+      headers: { apikey: PUBLICA, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ clave: clave })
+    }).then(function (res) {
+      return res.json().catch(function () { return {}; }).then(function (cuerpo) {
+        if (res.ok) { pintar(cuerpo); return; }
+        if (cuerpo.code === '28000') {
+          try { localStorage.removeItem(GUARDADA); } catch (e) {}
+          clave = '';
+          pedirClave('Esa clave no es correcta. Abre tu enlace privado.');
+        } else if (cuerpo.code === 'PGRST202') {
+          decir('Falta activarlo', 'El contador todavía no está creado en Supabase.');
+        } else {
+          decir('No se ha podido leer', 'Supabase ha respondido con un error (' + res.status + '). Prueba en un rato.');
+        }
+      });
+    }).catch(function () {
+      decir('Sin conexión', 'No se ha podido hablar con Supabase. Prueba otra vez.');
+    }).then(function () {
+      cargando = false;
+      $('recargar').textContent = 'Actualizar';
+    });
+  }
+
+  $('recargar').onclick = cargar;
+  $('entrar').onsubmit = function (e) {
+    e.preventDefault();
+    clave = $('clave').value.trim();
+    try { localStorage.setItem(GUARDADA, clave); } catch (err) {}
+    cargar();
+  };
+  window.addEventListener('hashchange', function () { clave = leerClave(); cargar(); });
+  document.addEventListener('visibilitychange', function () { if (!document.hidden && clave) cargar(); });
+  cargar();
+})();
+</script>
+</body>
+</html>
