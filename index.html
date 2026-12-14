@@ -6,7 +6,7 @@
     <title>Unibot, la app para universitarios: tu campus de un vistazo</title>
     <meta
       name="description"
-      content="Unibot es una app para universitarios que junta las entregas y los exámenes de tu campus virtual en un solo sitio y te avisa antes de que venzan. Próximamente en iPhone y Android."
+      content="Unibot junta las entregas y los exámenes de tu campus virtual, te avisa antes de que venzan, convierte tus clases y documentos en apuntes y te pone exámenes de práctica. Próximamente en iPhone y Android."
     />
     <meta name="theme-color" content="#06152C" />
     <meta property="og:type" content="website" />
@@ -14,7 +14,7 @@
     <meta property="og:title" content="Unibot, la app para universitarios" />
     <meta
       property="og:description"
-      content="Las entregas y los exámenes de tu campus virtual, en un solo sitio. Próximamente en iPhone y Android."
+      content="Tus entregas en un solo sitio, apuntes de tus clases y exámenes de práctica. Próximamente en iPhone y Android."
     />
     <meta property="og:url" content="https://unibot.site/" />
     <meta property="og:image" content="https://unibot.site/compartir.jpg" />
@@ -45,8 +45,8 @@
         } catch (e) {}
       })();
     </script>
-    <script type="module" crossorigin src="/assets/index-B-QVpoUI.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-CpRLwO0o.css">
+    <script type="module" crossorigin src="/assets/index-IqrTFGse.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-CwYt_Xt9.css">
   </head>
   <body>
     <svg width="0" height="0" class="solo-definiciones" aria-hidden="true">
@@ -90,6 +90,7 @@
       </a>
       <nav class="menu" aria-label="Secciones">
         <span class="menu-marca" aria-hidden="true"></span>
+        <a href="#grabar" data-menu="estudiar">Estudiar</a>
         <a href="#hoy" data-menu="app">La app</a>
         <a href="#como" data-menu="como">Cómo funciona</a>
         <a href="#datos" data-menu="datos">Tus datos</a>
@@ -107,9 +108,13 @@
             <span class="linea"><span>de un vistazo.</span></span>
           </h1>
           <p class="entradilla">
-            Unibot junta las entregas y los exámenes de tu campus virtual en un solo sitio. Y te avisa antes de que
-            venzan.
+            Unibot estudia contigo y no deja que se te pase ni una entrega de tu campus virtual.
           </p>
+          <ul class="claves">
+            <li><a href="#grabar">Graba la clase</a></li>
+            <li><a href="#subir">Sube tus apuntes</a></li>
+            <li><a href="#examen-practica">Examínate</a></li>
+          </ul>
           <div class="acciones">
             <a class="boton boton-principal" href="#lista" data-avisame>Avísame cuando salga</a>
             <p class="proximamente">Próximamente en iPhone y Android</p>
@@ -130,11 +135,53 @@
         </div>
       </section>
 
-      <!-- 3 · Las pantallas -->
+      <!-- 3 · Estudiar: las tres funciones, primero -->
+      <section id="grabar" class="tramo pantalla estrella lado-izquierdo">
+        <div class="pantalla-texto">
+          <p class="momento">En clase</p>
+          <h2>Graba la clase.</h2>
+          <p>Unibot te hace los apuntes, las tarjetas y el test. Tú marcas con un toque lo que entra en el examen.</p>
+          <p class="nota">Graba solo para tu estudio y respetando las normas de tu universidad. El audio se borra al pasarlo a texto.</p>
+        </div>
+        <figure class="plano plano-oscuro">
+          <div class="plano-pantalla">
+            <img loading="lazy" src="/pantallas/grabar.webp" width="780" height="1588" alt="Unibot grabando una clase, con el botón «Esto entra en el examen»." />
+          </div>
+        </figure>
+      </section>
+
+      <section id="subir" class="tramo pantalla estrella lado-derecho">
+        <div class="pantalla-texto">
+          <p class="momento">En casa</p>
+          <h2>Sube tus apuntes.</h2>
+          <p>Un PDF, un Word o fotos, y salen apuntes, tarjetas y test para estudiarlos.</p>
+        </div>
+        <figure class="plano">
+          <div class="plano-pantalla">
+            <img loading="lazy" src="/pantallas/documento.webp" width="780" height="1588" alt="Pantalla de Unibot para subir un documento." />
+          </div>
+        </figure>
+      </section>
+
+      <section id="examen-practica" class="tramo pantalla estrella lado-izquierdo">
+        <div class="pantalla-texto">
+          <p class="momento">Antes del examen</p>
+          <h2>Examínate.</h2>
+          <p>Un examen de práctica de tu asignatura: corregido, con nota y con los temas que tienes que repasar.</p>
+        </div>
+        <figure class="plano">
+          <div class="plano-pantalla">
+            <img loading="lazy" src="/pantallas/examen.webp" width="780" height="1588" alt="Examen de práctica corregido en Unibot: un 8,2 y los temas que repasar." />
+          </div>
+        </figure>
+      </section>
+
+      <!-- 4 · El resto de la app -->
       <section id="hoy" class="tramo pantalla lado-derecho">
         <div class="pantalla-texto">
+          <p class="momento">Y cada día</p>
           <h2>Lo urgente, primero.</h2>
-          <p>Entregas y exámenes ordenados por lo que vence antes, con su cuenta atrás y avisos en el móvil.</p>
+          <p>Entregas y exámenes ordenados por lo que vence antes, con su cuenta atrás y un aviso dos horas antes.</p>
         </div>
         <figure class="plano">
           <div class="plano-pantalla">
@@ -170,7 +217,7 @@
       <section id="buscar" class="tramo pantalla lado-izquierdo">
         <div class="pantalla-texto">
           <h2>Encuentra cualquier apunte.</h2>
-          <p>Un buscador para entregas, material y anuncios. Y las novedades a la vista: fechas que cambian y notas nuevas.</p>
+          <p>Un buscador para entregas, tus clases, tus documentos y los anuncios. Y las novedades a la vista.</p>
         </div>
         <figure class="plano">
           <div class="plano-pantalla">
@@ -179,7 +226,17 @@
         </figure>
       </section>
 
-      <!-- 4 · Cómo funciona -->
+      <!-- 5 · Y además -->
+      <section id="mas" class="tramo mas" aria-labelledby="mas-titulo">
+        <h2 id="mas-titulo">Y además.</h2>
+        <ul class="ademas">
+          <li><strong>Avisos a tiempo.</strong> Dos horas antes de cada entrega y cada examen.</li>
+          <li><strong>También en el ordenador.</strong> La misma cuenta, en pantalla grande.</li>
+          <li><strong>Nombres de verdad.</strong> La asignatura, no un código. De momento, en la UFV.</li>
+        </ul>
+      </section>
+
+      <!-- 6 · Cómo funciona -->
       <section id="como" class="tramo como">
         <h2>Tres pasos y ya está.</h2>
         <ol class="pasos">
@@ -201,7 +258,7 @@
         </ol>
       </section>
 
-      <!-- 5 · Tus datos -->
+      <!-- 7 · Tus datos -->
       <section id="datos" class="tramo datos">
         <h2>Tus cosas de la uni son tuyas.</h2>
         <ul class="garantias">
@@ -214,17 +271,17 @@
             <p>No hay publicidad ni analítica de terceros.</p>
           </li>
           <li>
-            <h3>Se queda en tu móvil</h3>
-            <p>Lo que se lee de tu campus se guarda en tu móvil. Lo borras cuando quieras.</p>
+            <h3>Lo borras cuando quieras</h3>
+            <p>Tu cuenta y tus fechas se guardan en servidores de la Unión Europea. Si borras la cuenta, se va todo.</p>
           </li>
         </ul>
         <p class="pro">
-          Más adelante llegará Unibot Pro, con Unibot en tu WhatsApp. Todavía no tiene fecha, y lo que hoy es gratis
-          seguirá siéndolo.
+          Las entregas, los avisos y el plan de estudio serán gratis, con una muestra de todo lo demás. Con Unibot Pro
+          o Max podrás grabar, subir y examinarte mucho más. Los precios, al salir.
         </p>
       </section>
 
-      <!-- 6 · Cierre -->
+      <!-- 8 · Cierre -->
       <section id="lista" class="tramo cierre">
         <div class="cierre-texto">
           <svg class="cierre-logo" viewBox="0 0 100 100" aria-hidden="true"><use href="#logo-unibot" /></svg>
